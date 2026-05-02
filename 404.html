@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Order Received | selhuePay</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { background-color: #050505; overscroll-behavior: none; }
+        .card { background-color: #121212; border: 1px solid #1e1e1e; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-[100dvh] font-sans text-white antialiased p-4">
+
+    <!-- Mobile-Optimized Card -->
+    <div class="card fade-in p-10 rounded-[2.5rem] shadow-2xl text-center w-full max-w-sm sm:max-w-md">
+        
+        <!-- Success Icon -->
+        <div class="flex justify-center mb-8">
+            <div class="rounded-full border border-green-500/20 p-4 bg-green-500/10">
+                <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-2xl font-extrabold mb-1 tracking-tight">order received.</h1>
+        <p class="text-gray-500 text-sm mb-8 font-bold tracking-tight opacity-90">selhuePay</p>
+        
+        <!-- Submission Details -->
+        <div class="bg-white/5 rounded-2xl p-5 mb-10 space-y-2 text-sm font-medium">
+            <div class="flex justify-between">
+                <span class="text-gray-500">Order ID</span>
+                <span id="sid" class="text-gray-300">Loading...</span>
+            </div>
+            <div class="flex justify-between border-t border-white/5 pt-2">
+                <span class="text-gray-500">Placed</span>
+                <span id="date" class="text-gray-300">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Touch-Friendly Button -->
+        <button onclick="window.close()" class="w-full py-5 bg-white text-black font-extrabold rounded-full hover:bg-gray-200 transition-all active:scale-[0.97] text-lg shadow-lg">
+            continue
+        </button>
+        
+        <div class="mt-8 flex flex-col items-center gap-2">
+            <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] font-bold">
+                Closing in <span id="timer" class="text-gray-400">5</span>s
+            </p>
+            <!-- Minimal Progress Bar -->
+            <div class="w-16 h-[2px] bg-white/10 rounded-full overflow-hidden">
+                <div id="progress" class="h-full bg-white/40 transition-all duration-1000 ease-linear" style="width: 100%"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL Parameters
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('sid').textContent = params.get('sid') || 'Not Found';
+        document.getElementById('date').textContent = params.get('d') || new Date().toLocaleDateString();
+
+        // Auto-close logic
+        let seconds = 5;
+        const countdown = setInterval(() => {
+            seconds--;
+            document.getElementById('timer').textContent = Math.max(seconds, 0);
+            document.getElementById('progress').style.width = (seconds / 5 * 100) + '%';
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.close();
+                // Fallback UI
+                setTimeout(() => {
+                   document.querySelector('.card').innerHTML = `
+                    <p class="text-gray-400 font-medium">Thank you for using selhuePay.</p>
+                    <p class="text-gray-600 text-xs mt-2">You may safely close this tab.</p>
+                   `;
+                }, 500);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
